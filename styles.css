@@ -1,0 +1,213 @@
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: #b5b5b5;
+}
+
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px;
+}
+
+.shield-frame {
+  position: relative;
+  width: min(444px, calc(100vw - 64px));
+  aspect-ratio: 444 / 589;
+}
+
+.shield-content {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask-image: url("./Shield_mask.png");
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-image: url("./Shield_mask.png");
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  mask-position: center;
+}
+
+.layer-base-blue {
+  position: absolute;
+  inset: 0;
+  background: #0155f3;
+  z-index: 0;
+}
+
+.layer-photo-cutout {
+  /* Smooth SVG mask crop for consistent, fluid curvature */
+  -webkit-mask-image: url("./photo-top-mask.svg");
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-image: url("./photo-top-mask.svg");
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  mask-position: center;
+}
+
+.layer-coach-photo {
+  position: absolute;
+  left: 50%;
+  bottom: 22%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: auto;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.layer-photo-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 18%;
+  transform: translateX(-50%);
+  width: 102%;
+  height: auto;
+  z-index: 2;
+  -webkit-mask-image: url("./photo-top-mask.svg");
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-image: url("./photo-top-mask.svg");
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.layer-back-ellipse {
+  position: absolute;
+  left: 50%;
+  bottom: 1%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: auto;
+  z-index: 3;
+  pointer-events: none;
+  user-select: none;
+}
+
+.layer-bottom-gradient-ellipse {
+  position: absolute;
+  left: 50%;
+  bottom: 1%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: auto;
+  z-index: 4;
+  pointer-events: none;
+  user-select: none;
+}
+
+.layer-top-blue-line {
+  position: absolute;
+  left: 50%;
+  bottom: 34.5%;
+  transform: translateX(-50%);
+  width: auto;
+  height: auto;
+  z-index: 5;
+  pointer-events: none;
+  user-select: none;
+}
+
+.layer-back-lines {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: auto;
+  height: auto;
+  z-index: 6;
+  pointer-events: none;
+  user-select: none;
+}
+
+.layer-xevo-logo {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  transform: translateX(-50%);
+  width: 19%;
+  height: auto;
+  z-index: 6;
+  pointer-events: none;
+  user-select: none;
+}
+
+.overlay-score {
+  position: absolute;
+  right: 6%;
+  top: 12%;
+  z-index: 7;
+  color: #fff;
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.score-value {
+  font-size: clamp(36px, 7.3vw, 68px);
+  font-weight: 700;
+  line-height: 0.9;
+}
+
+.score-label {
+  margin-top: 2px;
+  font-size: clamp(14px, 2.4vw, 28px);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.overlay-name {
+  position: absolute;
+  left: 50%;
+  bottom: 27.5%;
+  transform: translateX(-50%);
+  z-index: 7;
+  color: #fff;
+  font-size: clamp(31px, 6.1vw, 47px);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.overlay-flag {
+  position: absolute;
+  left: 50%;
+  bottom: 18.2%;
+  transform: translateX(-50%);
+  width: 10%;
+  height: auto;
+  z-index: 7;
+  pointer-events: none;
+  user-select: none;
+}
+
+.shield-outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 8;
+  pointer-events: none;
+  user-select: none;
+}
